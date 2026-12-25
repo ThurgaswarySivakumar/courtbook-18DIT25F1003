@@ -13,21 +13,21 @@
 return [
     'C01' => [
         'id' => 'C01',
-        'name' => 'Badminton A',
+        'name' => 'Smash Arena',
         'type' => 'Badminton',
         'normalRate' => 10.00,
         'peakRate' => 15.00
     ],
     'C02' => [
         'id' => 'C02',
-        'name' => 'Badminton B',
+        'name' => 'Victory Court',
         'type' => 'Badminton',
         'normalRate' => 10.00,
         'peakRate' => 15.00
     ],
     'C03' => [
         'id' => 'C03',
-        'name' => 'Tennis A',
+        'name' => 'Ace Tennis Court',
         'type' => 'Tennis',
         'normalRate' => 20.00,
         'peakRate' => 30.00
@@ -41,7 +41,7 @@ return [
     ],
     'C05' => [
         'id' => 'C05',
-        'name' => 'Basketball A',
+        'name' => 'Hoop Masters',
         'type' => 'Basketball',
         'normalRate' => 25.00,
         'peakRate' => 35.00

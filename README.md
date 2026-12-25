@@ -1,15 +1,15 @@
 # CourtBook
 
-- Full Name: [Your Full Name]
-- Student Reg. Number: [Your Registration Number]
-- Class: [Your Class]
+- Full Name: [THURGASWARY A/P SIVAKUMAR]
+- Student Reg. Number: [18DIT25F1003]
+- Class: [DIT4C]
 
 ## Test accounts
 
-TODO: list THREE (3) made-up accounts. Do not use your real passwords.
+The following three dummy accounts are provided for testing.
 
-| E-mail | Password |
-|---|---|
-|  |  |
-|  |  |
-|  |  |
+|              E-mail               | Password |
+|-----------------------------------|----------|
+| studentthurga@courtbook.com       |  235689  |
+| student2thurgaswary@courtbook.com |  493702  |
+| student3sivakumar@courtbook.com   |  897385  |
