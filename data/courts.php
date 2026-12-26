@@ -13,7 +13,7 @@
 return [
     'C01' => [
         'id' => 'C01',
-        'name' => 'Smash Arena',
+        'name' => 'Badminton A',
         'type' => 'Badminton',
         'normalRate' => 10.00,
         'peakRate' => 15.00
