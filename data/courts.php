@@ -8,22 +8,16 @@
  * Assessment: Practical Work 1
  * Academic Session: Session II : 2026/2027
  */
-
 // Rates are in RM per hour.
 return [
     'C01' => ['id' => 'C01','name' => 'Badminton A','type' => 'Badminton',
-              'normalRate' => 10.00,'peakRate' => 15.00
-    ],
+              'normalRate' => 10.00,'peakRate' => 15.00],
     'C02' => ['id' => 'C02','name' => 'Badminton B','type' => 'Badminton',
-              'normalRate' => 10.00,'peakRate' => 15.00
-    ],
+              'normalRate' => 10.00,'peakRate' => 15.00],
     'C03' => ['id' => 'C03','name' => 'Ace Tennis Court','type' => 'Tennis',
-              'normalRate' => 20.00,'peakRate' => 30.00
-    ],
+              'normalRate' => 20.00,'peakRate' => 30.00],
     'C04' => ['id' => 'C04','name' => 'Futsal A','type' => 'Futsal',
-              'normalRate' => 40.00,'peakRate' => 60.00
-    ],
+              'normalRate' => 40.00,'peakRate' => 60.00],
     'C05' => ['id' => 'C05','name' => 'Hoop Masters','type' => 'Basketball',
-              'normalRate' => 25.00,'peakRate' => 35.00
-    ]
+              'normalRate' => 25.00,'peakRate' => 35.00]
 ];
