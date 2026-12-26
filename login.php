@@ -35,9 +35,7 @@ if (isset($_SESSION['login_blocked_until'])) {
         $minutes = floor($remainingTime / 60);
         $seconds = $remainingTime % 60;
 
-        $error = "Too many failed attempts. Please try again in "
-            . $minutes . " minute(s) and "
-            . $seconds . " second(s).";
+        $error = "Too many failed attempts. Please try again in 5 minutes.";
     } else {
         unset($_SESSION['login_blocked_until']);
         unset($_SESSION['login_attempts']);
@@ -110,11 +108,20 @@ require_once __DIR__ . '/includes/header.php';
                         <?= htmlspecialchars($timeoutMessage, ENT_QUOTES, 'UTF-8') ?>
                     </div>
                 <?php endif; ?>
-                
+
                 <?php if ($error !== ''): ?>
                     <div class="alert alert-danger">
                         <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
                     </div>
+                <?php endif; ?>
+
+                <?php if ($remainingTime > 0): ?>
+                    <p class="text-center text-danger">
+                        Remaining time:
+                        <strong id="lockoutCountdown">
+                            <?= sprintf('%02d:%02d', floor($remainingTime / 60), $remainingTime % 60) ?>
+                        </strong>
+                    </p>
                 <?php endif; ?>
 
                 <form method="POST" action="login.php">
@@ -145,6 +152,7 @@ require_once __DIR__ . '/includes/header.php';
 
                     <button
                         type="submit"
+                        id="loginButton"
                         class="btn btn-primary w-100"
                         <?= $remainingTime > 0 ? 'disabled' : '' ?>>
                         Log In
@@ -155,5 +163,31 @@ require_once __DIR__ . '/includes/header.php';
         </div>
     </div>
 </div>
+
+<script>
+    let remainingTime = <?= (int) $remainingTime ?>;
+
+    if (remainingTime > 0) {
+        const countdown = document.getElementById('lockoutCountdown');
+        const loginButton = document.getElementById('loginButton');
+
+        const timer = setInterval(function() {
+            remainingTime--;
+
+            const minutes = Math.floor(remainingTime / 60);
+            const seconds = remainingTime % 60;
+
+            countdown.textContent =
+                String(minutes).padStart(2, '0') + ':' +
+                String(seconds).padStart(2, '0');
+
+            if (remainingTime <= 0) {
+                clearInterval(timer);
+                countdown.textContent = '00:00';
+                loginButton.disabled = false;
+            }
+        }, 1000);
+    }
+</script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
